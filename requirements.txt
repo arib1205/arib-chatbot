@@ -6,3 +6,4 @@ llama-index-readers-file>=0.4.0
 llama-index-vector-stores-chroma>=0.4.0
 python-dotenv>=1.0.1
 streamlit>=1.40.0
+pytest>=8.0.0

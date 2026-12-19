@@ -37,6 +37,21 @@ A Streamlit chatbot that answers questions about a professional profile using Ma
 
 The app stores embeddings in `storage/chroma/`. On startup it hashes the Markdown files and rebuilds only when the files change. Use **Rebuild index** in the sidebar to force a manual rebuild.
 
+### Running tests
+
+Run tests inside the activated virtual environment so pytest uses the project's
+Python interpreter and dependencies:
+
+```bash
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m pytest
+```
+
+Tests are organized under `tests/unit/` and `tests/integration/`. Unit tests isolate
+individual functions and modules. Integration tests use temporary directories and
+a real local Chroma database without calling external OpenAI services.
+
 ### Application flow
 
 ```mermaid
