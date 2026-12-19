@@ -1,6 +1,24 @@
-# Personal Bio RAG Chatbot
+# RAG-based Personal Bio AI Chatbot
 
-A Streamlit chatbot that answers questions about a professional profile using Markdown biography files, LlamaIndex, OpenAI, and a persistent local Chroma vector database.
+An intelligent, locally persistent AI chatbot that turns your professional profile into an interactive knowledge base. Built with Streamlit, LlamaIndex, OpenAI, and Chroma, it answers questions from your Markdown career documents using fast semantic search and contextual conversation.
+
+## Project Overview
+
+### Problem
+
+Professional profiles often live across scattered documents, making it difficult to quickly find experience, skills, projects, or career information. Traditional keyword search cannot understand questions or connect related information.
+
+### Solution
+
+Personal Bio AI converts Markdown profile documents into searchable vector embeddings and uses retrieval-augmented generation (RAG) to produce relevant, conversational answers grounded in the profile content.
+
+### What It Does
+
+- Answers natural-language questions about experience, skills, projects, and career goals
+- Searches semantically instead of relying only on exact keywords
+- Maintains an interactive chat history within the Streamlit session
+- Detects profile changes and rebuilds the local search index automatically
+- Stores embeddings in a persistent Chroma database
 
 ## Setup
 
