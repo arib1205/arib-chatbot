@@ -37,6 +37,16 @@ A Streamlit chatbot that answers questions about a professional profile using Ma
 
 The app stores embeddings in `storage/chroma/`. On startup it hashes the Markdown files and rebuilds only when the files change. Use **Rebuild index** in the sidebar to force a manual rebuild.
 
+## Project structure
+
+- `app.py` loads environment settings and starts the Streamlit app.
+- `src/app_ui.py` contains Streamlit page and chat UI behavior.
+- `src/config.py` contains application paths, model names, and chat constants.
+- `src/content_manifest.py` discovers Markdown files and tracks content changes.
+- `src/vector_store.py` manages the persistent Chroma database.
+- `src/index_builder.py` reads profile documents and builds the vector index.
+- `src/index_service.py` configures LlamaIndex and coordinates index loading or rebuilding.
+
 ## Notes
 
 Do not commit API keys or the generated `storage/` directory.
