@@ -20,11 +20,35 @@ from src.vector_store import ChromaStore
 
 
 def configure_models() -> None:
+    """Configure the LlamaIndex language model and embedding model.
+
+    Args:
+        None.
+
+    Returns:
+        None. Configuration is applied to global LlamaIndex `Settings`.
+    """
     Settings.llm = OpenAI(model=LLM_MODEL, temperature=LLM_TEMPERATURE)
     Settings.embed_model = OpenAIEmbedding(model=EMBEDDING_MODEL)
 
 
 def build_or_load_index(force_rebuild: bool = False) -> tuple[VectorStoreIndex, str]:
+    """Build the index after source changes or load the persisted index.
+
+    Args:
+        force_rebuild: If True, replace the vector collection even when source
+            content matches the saved manifest.
+
+    Returns:
+        A tuple containing:
+
+        - A `VectorStoreIndex` backed by the Chroma collection.
+        - A status string describing whether the collection was built or loaded.
+
+    Raises:
+        ValueError: If the data directory contains no Markdown files.
+        Exception: If model configuration, Chroma, or index creation fails.
+    """
     configure_models()
     CHROMA_DIR.mkdir(parents=True, exist_ok=True)
 

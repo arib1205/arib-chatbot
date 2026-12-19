@@ -13,6 +13,14 @@ from src.index_service import build_or_load_index
 
 
 def configure_page() -> None:
+    """Configure Streamlit page metadata and render the application heading.
+
+    Args:
+        None.
+
+    Returns:
+        None.
+    """
     st.set_page_config(
         page_title=APP_TITLE,
         page_icon=APP_ICON,
@@ -23,6 +31,14 @@ def configure_page() -> None:
 
 
 def require_api_key() -> None:
+    """Stop the application with an actionable error when the API key is missing.
+
+    Args:
+        None.
+
+    Returns:
+        None. Streamlit stops execution when the key is absent.
+    """
     if not os.getenv("OPENAI_API_KEY"):
         st.error(
             "OPENAI_API_KEY is not set. Add it to a `.env` file before starting the app."
@@ -31,6 +47,14 @@ def require_api_key() -> None:
 
 
 def render_sidebar() -> None:
+    """Render profile controls for rebuilding the index and clearing chat history.
+
+    Args:
+        None.
+
+    Returns:
+        None.
+    """
     with st.sidebar:
         st.header("Profile")
         st.write("Chat with the information in `data/`.")
@@ -47,6 +71,14 @@ def render_sidebar() -> None:
 
 
 def initialize_chatbot() -> None:
+    """Create or reuse the session chat engine and persistent index.
+
+    Args:
+        None.
+
+    Returns:
+        None. State is stored in Streamlit's `st.session_state`.
+    """
     if "chat_engine" in st.session_state:
         return
 
@@ -66,12 +98,28 @@ def initialize_chatbot() -> None:
 
 
 def render_chat_history() -> None:
+    """Render all previously submitted user and assistant messages.
+
+    Args:
+        None.
+
+    Returns:
+        None.
+    """
     for message in st.session_state.messages:
         with st.chat_message(message["role"]):
             st.markdown(message["content"])
 
 
 def handle_prompt() -> None:
+    """Accept a chat prompt, generate an answer, and update the session history.
+
+    Args:
+        None.
+
+    Returns:
+        None.
+    """
     prompt = st.chat_input("Ask me about your profile")
     if not prompt:
         return
@@ -91,6 +139,14 @@ def handle_prompt() -> None:
 
 
 def run_app() -> None:
+    """Run the complete Streamlit application UI.
+
+    Args:
+        None.
+
+    Returns:
+        None.
+    """
     configure_page()
     require_api_key()
 
