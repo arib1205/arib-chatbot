@@ -37,6 +37,87 @@ A Streamlit chatbot that answers questions about a professional profile using Ma
 
 The app stores embeddings in `storage/chroma/`. On startup it hashes the Markdown files and rebuilds only when the files change. Use **Rebuild index** in the sidebar to force a manual rebuild.
 
+### Application flow
+
+```mermaid
+flowchart TD
+    A[Streamlit app starts] --> B[Load .env and validate OPENAI_API_KEY]
+    B --> C[Read Markdown files from data/]
+    C --> D[Generate current content manifest]
+    D --> E{Manifest changed or rebuild requested?}
+
+    E -->|Yes| F[Delete personal_bio Chroma collection]
+    F --> G[Create documents with SimpleDirectoryReader]
+    G --> H[Split documents into nodes]
+    H --> I[Generate embeddings with text-embedding-3-small]
+    I --> J[Store nodes and vectors in storage/chroma/]
+    J --> K[Save new manifest to storage/manifest.json]
+
+    E -->|No| L[Open existing personal_bio Chroma collection]
+    K --> M[Create VectorStoreIndex wrapper]
+    L --> M
+    M --> N[Create chat engine]
+    N --> O[User submits a question]
+    O --> P[Convert question into an embedding]
+    P --> Q[Search for similar profile content in Chroma]
+    Q --> R[Send question and retrieved context to gpt-4o-mini]
+    R --> S[Return streamed response to Streamlit chat]
+```
+
+### System architecture
+
+```mermaid
+flowchart LR
+    subgraph UI["Streamlit UI"]
+        A[app.py]
+        B[src/app_ui.py]
+    end
+
+    subgraph Services["Application services"]
+        C[src/index_service.py]
+        D[src/index_builder.py]
+        E[src/content_manifest.py]
+    end
+
+    subgraph Storage["Local persistence"]
+        F[data/*.md]
+        G[storage/manifest.json]
+        H[storage/chroma/]
+    end
+
+    subgraph External["External APIs"]
+        I[OpenAI embeddings]
+        J[OpenAI chat model]
+    end
+
+    A --> B
+    B --> C
+    C --> D
+    C --> E
+    D --> F
+    E --> F
+    E --> G
+    C --> H
+    D --> I
+    C --> J
+    B --> J
+
+    subgraph Config["Configuration"]
+        K[src/config.py]
+    end
+
+    subgraph Database["Database adapter"]
+        L[src/vector_store.py]
+    end
+
+    C --> L
+    L --> H
+    K --> A
+    K --> C
+    K --> D
+    K --> L
+```
+
 ## Project structure
 
 - `app.py` loads environment settings and starts the Streamlit app.
