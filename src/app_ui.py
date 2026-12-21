@@ -129,12 +129,11 @@ def handle_prompt() -> None:
         st.markdown(prompt)
 
     with st.chat_message("assistant"):
-        with st.spinner("Thinking..."):
-            response = st.session_state.chat_engine.chat(prompt)
-        st.markdown(str(response))
+        response = st.session_state.chat_engine.stream_chat(prompt)
+        full_text = st.write_stream(response.response_gen)
 
     st.session_state.messages.append(
-        {"role": "assistant", "content": str(response)}
+        {"role": "assistant", "content": full_text}
     )
 
 
