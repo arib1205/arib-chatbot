@@ -7,11 +7,15 @@ from src.config import (
     APP_ICON,
     APP_TITLE,
     CHAT_MODE,
+    DAILY_QUESTION_LIMIT,
+    MAX_INPUT_LENGTH,
+    MINUTE_QUESTION_LIMIT,
     PROFILE_NAME,
     SIMILARITY_TOP_K,
 )
 from src.guardrails import (
     build_profile_system_prompt,
+    check_usage,
 )
 from src.index_service import build_or_load_index
 
@@ -127,6 +131,26 @@ def handle_prompt() -> None:
     """
     prompt = st.chat_input("Ask me about your profile")
     if not prompt:
+        return
+
+    usage_response = check_usage(
+        st.session_state,
+        prompt,
+        daily_limit=DAILY_QUESTION_LIMIT,
+        minute_limit=MINUTE_QUESTION_LIMIT,
+        max_input_length=MAX_INPUT_LENGTH,
+    )
+    if usage_response:
+        st.session_state.messages.append(
+            {"role": "user", "content": prompt}
+        )
+        st.session_state.messages.append(
+            {"role": "assistant", "content": usage_response}
+        )
+        with st.chat_message("user"):
+            st.markdown(prompt)
+        with st.chat_message("assistant"):
+            st.markdown(usage_response)
         return
 
     st.session_state.messages.append({"role": "user", "content": prompt})

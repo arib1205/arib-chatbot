@@ -16,6 +16,9 @@ PROFILE_NAME = "Arib Alimuddin Patel"
 
 CHAT_MODE = "condense_plus_context"
 SIMILARITY_TOP_K = 4
+DAILY_QUESTION_LIMIT = 20
+MINUTE_QUESTION_LIMIT = 5
+MAX_INPUT_LENGTH = 500
 
 APP_TITLE = f"Hi there! I'm {PROFILE_NAME}"
 APP_CAPTION = "Ask questions about my experience, skills, projects, and career goals."
