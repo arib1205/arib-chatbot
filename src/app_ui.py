@@ -7,7 +7,11 @@ from src.config import (
     APP_ICON,
     APP_TITLE,
     CHAT_MODE,
+    PROFILE_NAME,
     SIMILARITY_TOP_K,
+)
+from src.guardrails import (
+    build_profile_system_prompt,
 )
 from src.index_service import build_or_load_index
 
@@ -57,7 +61,7 @@ def render_sidebar() -> None:
     """
     with st.sidebar:
         st.header("Profile")
-        st.write("Chat with the information in `data/`.")
+        st.write(f"Chat with {PROFILE_NAME}'s information in `data/`.")
 
         if st.button("Rebuild index", use_container_width=True):
             st.session_state.pop("chat_engine", None)
@@ -90,6 +94,7 @@ def initialize_chatbot() -> None:
             st.session_state.chat_engine = index.as_chat_engine(
                 chat_mode=CHAT_MODE,
                 similarity_top_k=SIMILARITY_TOP_K,
+                system_prompt=build_profile_system_prompt(PROFILE_NAME),
             )
             st.session_state.index_status = status
         except Exception as exc:

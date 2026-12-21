@@ -12,10 +12,11 @@ MARKDOWN_EXTENSION = ".md"
 LLM_MODEL = "gpt-4o-mini"
 LLM_TEMPERATURE = 0.2
 EMBEDDING_MODEL = "text-embedding-3-small"
+PROFILE_NAME = "Arib Alimuddin Patel"
 
 CHAT_MODE = "condense_plus_context"
 SIMILARITY_TOP_K = 4
 
-APP_TITLE = "Personal Bio Chatbot"
+APP_TITLE = f"Hi there! I'm {PROFILE_NAME}"
 APP_CAPTION = "Ask questions about my experience, skills, projects, and career goals."
 APP_ICON = ":briefcase:"
