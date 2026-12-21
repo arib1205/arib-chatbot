@@ -25,9 +25,14 @@ Personal Bio AI converts Markdown profile documents into searchable vector embed
 1. Create and activate a Python 3.10+ virtual environment (3.12 recommended):
 
    ```bash
-   python -m venv .venv
+   python3.12 -m venv .venv
    source .venv/bin/activate
    ```
+
+   If `python3.12` is not available, first install Python 3.12 (for example,
+   with `brew install python@3.12`) or use another installed Python 3.10+
+   interpreter instead. Do not run `source .venv/bin/activate` until the
+   virtual environment has been created.
 
 2. Install dependencies:
 
@@ -50,6 +55,29 @@ Personal Bio AI converts Markdown profile documents into searchable vector embed
    ```bash
    streamlit run app.py
    ```
+
+### macOS setup troubleshooting
+
+If this command:
+
+```bash
+source .venv/bin/activate
+```
+
+returns `source: no such file or directory: .venv/bin/activate`, run this from
+the repository root:
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+```
+
+Confirm that the prompt shows `(.venv)` or verify the environment with:
+
+```bash
+python --version
+which python
+```
 
 ## How indexing works
 
