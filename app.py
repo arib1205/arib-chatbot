@@ -1,6 +1,11 @@
 import os
 from pathlib import Path
 
+NLTK_DATA_DIR = Path.home() / ".cache" / "nltk_data"
+NLTK_DATA_DIR.mkdir(parents=True, exist_ok=True)
+NLTK_DATA_DIR.chmod(0o700)
+os.environ["NLTK_DATA"] = str(NLTK_DATA_DIR)
+
 import nltk
 import streamlit as st
 from dotenv import load_dotenv
@@ -33,13 +38,43 @@ st.markdown(
 
 
 def download_nltk_data() -> None:
-    """Download NLTK data to a writable, deployment-local directory."""
-    nltk_data_dir = Path("/tmp/nltk_data")
-    nltk_data_dir.mkdir(parents=True, exist_ok=True)
-    os.environ["NLTK_DATA"] = str(nltk_data_dir)
-    nltk.download("stopwords", download_dir=str(nltk_data_dir), quiet=True)
-    nltk.download("punkt", download_dir=str(nltk_data_dir), quiet=True)
-    nltk.download("punkt_tab", download_dir=str(nltk_data_dir), quiet=True)
+    """Download NLTK data to a private, per-user cache directory."""
+    nltk.data.path.insert(0, str(NLTK_DATA_DIR))
+
+    try:
+        import fcntl
+    except ImportError:
+        fcntl = None
+
+    lock_file = NLTK_DATA_DIR / ".download.lock"
+    lock_handle = lock_file.open("a")
+    if fcntl is not None:
+        fcntl.flock(lock_handle.fileno(), fcntl.LOCK_EX)
+
+    try:
+        packages = (
+            ("stopwords", "corpora/stopwords"),
+            ("punkt", "tokenizers/punkt"),
+            ("punkt_tab", "tokenizers/punkt_tab"),
+        )
+        for package_name, resource_path in packages:
+            try:
+                nltk.data.find(resource_path)
+            except LookupError:
+                if not nltk.download(
+                    package_name,
+                    download_dir=str(NLTK_DATA_DIR),
+                    quiet=True,
+                ):
+                    raise RuntimeError(
+                        f"Could not download the required NLTK package '{package_name}'."
+                    )
+
+                nltk.data.find(resource_path)
+    finally:
+        if fcntl is not None:
+            fcntl.flock(lock_handle.fileno(), fcntl.LOCK_UN)
+        lock_handle.close()
 
 
 load_dotenv()
