@@ -13,7 +13,7 @@ Arib Alimuddin Patel is a Senior Software Engineer and Technical Leader with 8+ 
 ## Focus areas
 
 - Zero Trust Network Access (ZTNA) with Citrix Secure Private Access (SPA)
-- Cloud-native microservices (Go, Python, Kubernetes on AKS/EKS)
+- Cloud-native microservices (Go, Python, Java, Kubernetes on AKS/EKS)
 - Security and compliance (FIPS, FedRAMP, OAuth 2.0)
 - AI-assisted software development (Claude Code, Copilot, MCP, multi-agent workflows)
 

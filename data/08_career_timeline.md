@@ -5,7 +5,7 @@ Arib Alimuddin Patel has worked full-time at Citrix in the United States for abo
 | Period | Title | Focus |
 |---|---|---|
 | Sep 2018 - Mar 2019 (7 mos) | Software Engineer 1 | Citrix Endpoint Management (CEM), Java/Spring backend |
-| Apr 2019 - Feb 2021 (1 yr 11 mos) | Software Engineer 2 | Full-stack features for enterprise SaaS (React, JavaScript, microservices) |
+| Apr 2019 - Feb 2021 (1 yr 11 mos) | Software Engineer 2 | Full-stack features for enterprise SaaS (React, JavaScript, Java microservices) |
 | Mar 2021 - Feb 2023 (2 yrs) | Senior Software Engineer 1 | Citrix Secure Private Access (SPA), full-stack, Go/Python, observability |
 | Mar 2023 - Dec 2026 (3 yrs 10 mos) | Senior Software Engineer 2 | Led SPA cloud-native services, integrations, FIPS/FedRAMP, AI-assisted SDLC |
 

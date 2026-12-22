@@ -35,4 +35,4 @@ Arib Alimuddin Patel worked on the Citrix Secure Private Access (SPA) team from 
 
 ## Technologies used
 
-Go, Python (Flask), React, micro-frontends, Protobuf, MongoDB, Azure (AKS), AWS (EKS), Docker, Kubernetes, Helm, Jenkins, Bitbucket, New Relic, Splunk, Prometheus, Grafana, OAuth 2.0, Microsoft Graph.
+Go, Python (Flask), React micro-frontends, Protobuf, MongoDB, Azure (AKS), AWS (EKS), Docker, Kubernetes, Helm, Jenkins, Bitbucket, New Relic, Splunk, Prometheus, Grafana, OAuth 2.0, Microsoft Graph.
