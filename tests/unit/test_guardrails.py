@@ -8,6 +8,12 @@ def test_profile_name_is_in_system_prompt():
     assert "Arib Alimuddin Patel" in prompt
 
 
+def test_listed_skill_prompts_require_specific_profile_evidence():
+    prompt = build_profile_system_prompt("Arib Alimuddin Patel")
+    assert "specific project or role experience" in prompt
+    assert "do not say that no specific details are available" in prompt
+
+
 def test_input_length_is_rejected():
     state = {}
     response = check_usage(state, "x" * 501, max_input_length=500)
