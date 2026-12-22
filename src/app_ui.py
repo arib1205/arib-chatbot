@@ -316,8 +316,8 @@ def render_chat_styles() -> None:
         <style>
             [data-testid="stAppViewContainer"] {
                 background:
-                    radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.12), transparent 28rem),
-                    radial-gradient(circle at 88% 92%, rgba(168, 85, 247, 0.10), transparent 30rem),
+                    radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.15), transparent 28rem),
+                    radial-gradient(circle at 80% 75%, rgba(168, 85, 247, 0.14), transparent 30rem),
                     #090b14;
                 opacity: 1;
                 animation: chat-reveal 180ms ease-out both;
@@ -325,7 +325,10 @@ def render_chat_styles() -> None:
             [data-testid="stBottomBlockContainer"],
             [data-testid="stBottomBlockContainer"] > div,
             .st-emotion-cache-1tfdfrn {
-                background: #090b14 !important;
+                background:
+                    radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.14), transparent 22rem),
+                    radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.15), transparent 24rem),
+                    #090b14 !important;
             }
             [data-testid="stHeader"] {
                 background: transparent;
