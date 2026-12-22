@@ -26,4 +26,5 @@ def test_landing_page_mobile_layout_has_no_vertical_scroll():
     )
     assert "height: 100dvh" in markup
     assert "overflow: hidden" in markup
-    assert "height: calc(100dvh - 112px)" in markup
+    assert 'data-testid="stMainBlockContainer"' in markup
+    assert 'data-testid="stAppScrollToBottomContainer"' in markup

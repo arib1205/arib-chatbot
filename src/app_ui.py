@@ -209,19 +209,37 @@ def render_landing_page() -> None:
             @media (max-width: 640px) {
                 html,
                 body,
-                [data-testid="stAppViewContainer"] {
-                    height: 100dvh;
-                    overflow: hidden;
+                [data-testid="stAppViewContainer"],
+                [data-testid="stMain"],
+                [data-testid="stMainBlockContainer"],
+                [data-testid="stAppScrollToBottomContainer"] {
+                    height: 100dvh !important;
+                    max-height: 100dvh !important;
+                    overflow: hidden !important;
+                }
+                [data-testid="stHeader"],
+                [data-testid="stToolbar"],
+                [data-testid="stAppDeployButton"],
+                [data-testid="stStatusWidget"],
+                [data-testid="stAppRunningIndicator"],
+                [data-testid="stDecoration"] {
+                    visibility: hidden !important;
+                    display: none !important;
+                    height: 0 !important;
+                    min-height: 0 !important;
+                    overflow: hidden !important;
                 }
                 .block-container {
-                    height: 100dvh;
-                    max-height: 100dvh;
-                    padding: 0.75rem 1rem 0.5rem;
+                    width: 100%;
+                    height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+                    max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+                    padding: calc(0.5rem + env(safe-area-inset-top)) 1rem calc(0.5rem + env(safe-area-inset-bottom));
                     overflow: hidden;
                 }
                 .welcome-shell {
-                    height: calc(100dvh - 112px);
+                    height: calc(100dvh - 170px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
                     min-height: 0;
+                    width: 100%;
                 }
                 .welcome-kicker {
                     margin-bottom: 0.65rem;
