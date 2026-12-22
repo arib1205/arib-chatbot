@@ -648,50 +648,6 @@ def render_chat_styles() -> None:
         """,
         unsafe_allow_html=True,
     )
-    st.html(
-        """
-        <script>
-            (() => {
-                const attachKeyboardDismiss = () => {
-                    const container = document.querySelector(
-                        '[data-testid="stChatInput"]'
-                    );
-                    if (!container) return;
-
-                    const textarea = container.querySelector("textarea");
-                    if (!textarea) return;
-
-                    const dismissKeyboard = () => {
-                        textarea.blur();
-                        if (document.activeElement instanceof HTMLElement) {
-                            document.activeElement.blur();
-                        }
-                    };
-
-                    const form = container.querySelector("form");
-                    if (form && !form.dataset.keyboardDismissBound) {
-                        form.dataset.keyboardDismissBound = "true";
-                        form.addEventListener("submit", dismissKeyboard, true);
-                    }
-
-                    container.querySelectorAll("button").forEach((button) => {
-                        if (!button.dataset.keyboardDismissBound) {
-                            button.dataset.keyboardDismissBound = "true";
-                            button.addEventListener("pointerdown", dismissKeyboard, true);
-                            button.addEventListener("click", dismissKeyboard, true);
-                        }
-                    });
-                };
-
-                attachKeyboardDismiss();
-                new MutationObserver(attachKeyboardDismiss).observe(
-                    document.body,
-                    { childList: true, subtree: true }
-                );
-            })();
-        </script>
-        """
-    )
 
 
 def require_api_key() -> None:
@@ -850,24 +806,6 @@ def handle_prompt() -> None:
     prompt = st.chat_input("Ask me about your profile")
     if not prompt:
         return
-
-    st.html(
-        """
-        <script>
-            setTimeout(() => {
-                const container = document.querySelector(
-                    '[data-testid="stChatInput"]'
-                );
-                const textarea = container
-                    ? container.querySelector("textarea")
-                    : document.activeElement;
-                if (textarea && textarea.blur) {
-                    textarea.blur();
-                }
-            }, 0);
-        </script>
-        """
-    )
 
     usage_response = check_usage(
         st.session_state,

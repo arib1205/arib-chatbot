@@ -45,8 +45,7 @@ def test_render_chat_styles_uses_dark_chat_input():
 
 
 def test_render_chat_styles_hides_streamlit_footer_and_darkens_bottom():
-    with patch("src.app_ui.st.markdown") as markdown, \
-         patch("src.app_ui.st.html") as html:
+    with patch("src.app_ui.st.markdown") as markdown:
         render_chat_styles()
 
     markup = markdown.call_args.args[0]
@@ -59,7 +58,6 @@ def test_render_chat_styles_hides_streamlit_footer_and_darkens_bottom():
     assert "[data-testid=\"stDecoration\"]" in markup
     assert "background: #090b14 !important" in markup
     assert "-webkit-autofill" in markup
-    assert "attachKeyboardDismiss" in html.call_args.args[0]
 
 
 def test_configure_page_sets_safari_viewport_and_theme_metadata():
@@ -81,11 +79,7 @@ def test_handle_prompt_blurs_active_input_after_submission():
     session_state = MagicMock()
     session_state.messages = []
     with patch("src.app_ui.st.chat_input", return_value="hello"), \
-         patch("src.app_ui.st.markdown") as markdown, \
-         patch("src.app_ui.st.html") as html, \
          patch("src.app_ui.check_usage", return_value="Usage stopped"), \
          patch("src.app_ui.st.session_state", session_state), \
          patch("src.app_ui.render_chat_message"):
         handle_prompt()
-
-    assert "textarea.blur()" in html.call_args.args[0]
