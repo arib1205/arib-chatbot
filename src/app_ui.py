@@ -40,10 +40,20 @@ def configure_page() -> None:
         <style>
             html, body {
                 background: #090b14;
+                width: 100%;
+                max-width: 100%;
+                overflow-x: hidden;
+            }
+            * {
+                box-sizing: border-box;
             }
             [data-testid="stAppViewContainer"] {
                 background: #090b14;
                 opacity: 0;
+                min-height: 100dvh;
+                width: 100%;
+                max-width: 100%;
+                overflow-x: hidden;
             }
             [data-testid="stButton"],
             [data-testid="stChatInput"],
@@ -207,8 +217,38 @@ def render_landing_page() -> None:
                 to { transform: translate3d(18px, 14px, 0) scale(1.08); }
             }
             @media (max-width: 640px) {
-                .welcome-shell { min-height: 78vh; }
-                .welcome-title { font-size: 3.5rem; }
+                .block-container {
+                    width: 100%;
+                    max-width: 100%;
+                    padding: 1rem 1rem 2rem;
+                }
+                .welcome-shell {
+                    min-height: 72dvh;
+                    width: 100%;
+                    padding: 1.25rem 0;
+                }
+                .welcome-kicker {
+                    max-width: 100%;
+                    font-size: 0.68rem;
+                    line-height: 1.5;
+                    letter-spacing: 0.14em;
+                }
+                .welcome-title {
+                    max-width: 100%;
+                    font-size: clamp(2.55rem, 13vw, 3.5rem);
+                    line-height: 0.98;
+                    overflow-wrap: anywhere;
+                }
+                .welcome-subtitle {
+                    max-width: 100%;
+                    padding: 0 0.25rem;
+                    font-size: 0.98rem;
+                    line-height: 1.55;
+                }
+                .landing-actions,
+                [data-testid="stColumn"] {
+                    width: 100%;
+                }
                 .orb { width: 8rem; height: 8rem; }
             }
         </style>
@@ -255,6 +295,10 @@ def render_chat_styles() -> None:
                     #090b14;
                 opacity: 1;
                 animation: chat-reveal 180ms ease-out both;
+                min-height: 100dvh;
+                width: 100%;
+                max-width: 100%;
+                overflow-x: hidden;
             }
             [data-testid="stHeader"] {
                 background: transparent;
@@ -398,17 +442,42 @@ def render_chat_styles() -> None:
                 line-height: 1.65;
             }
             [data-testid="stChatInput"] {
-                border: 1px solid rgba(165, 180, 252, 0.16);
+                border: 1px solid rgba(165, 180, 252, 0.12);
                 border-radius: 22px;
-                background: rgba(15, 18, 34, 0.96);
-                box-shadow: 0 16px 50px rgba(0, 0, 0, 0.34);
+                background: rgba(9, 11, 20, 0.82) !important;
+                backdrop-filter: blur(18px);
+                -webkit-backdrop-filter: blur(18px);
+                color-scheme: dark;
+                box-shadow: 0 12px 38px rgba(0, 0, 0, 0.22);
             }
             [data-testid="stChatInput"] textarea {
-                color: #f8fafc;
+                width: 100%;
+                min-width: 0;
+                resize: none;
+                background: transparent !important;
+                color: #f8fafc !important;
+                -webkit-text-fill-color: #f8fafc;
                 caret-color: #a5b4fc;
+                font-size: 16px;
             }
             [data-testid="stChatInput"] textarea::placeholder {
-                color: #94a3b8;
+                color: #94a3b8 !important;
+                -webkit-text-fill-color: #94a3b8;
+                opacity: 1;
+            }
+            [data-testid="stChatInput"] form,
+            [data-testid="stChatInput"] [data-baseweb="textarea"] {
+                width: 100%;
+                max-width: 100%;
+                background: transparent !important;
+                border: 0;
+                box-shadow: none;
+            }
+            [data-testid="stChatInput"] [data-baseweb="textarea"] > div,
+            [data-testid="stChatInput"] [data-baseweb="textarea"] [role="textbox"] {
+                background: transparent !important;
+                border: 0;
+                box-shadow: none;
             }
             [data-testid="stChatInput"] button {
                 color: #c7d2fe;
@@ -427,15 +496,59 @@ def render_chat_styles() -> None:
             }
             @media (max-width: 640px) {
                 .block-container {
+                    width: 100%;
+                    max-width: 100%;
                     padding-top: 1rem;
-                    padding-bottom: 8rem;
+                    padding-right: 0.75rem;
+                    padding-bottom: calc(8rem + env(safe-area-inset-bottom));
+                    padding-left: 0.75rem;
                 }
                 .chat-header {
                     padding: 1rem;
                     border-radius: 18px;
                 }
+                .chat-header h1 {
+                    font-size: clamp(1.55rem, 7vw, 2.1rem);
+                    overflow-wrap: anywhere;
+                }
+                .chat-header p {
+                    font-size: 0.92rem;
+                }
+                .chat-row {
+                    width: 100%;
+                }
                 .chat-bubble {
-                    max-width: 88%;
+                    max-width: 92%;
+                    padding: 0.65rem 0.8rem;
+                    font-size: 0.94rem;
+                    overflow-wrap: anywhere;
+                }
+                [data-testid="stChatInput"] {
+                    width: calc(100% - 1rem);
+                    max-width: none;
+                    left: 0.5rem;
+                    right: 0.5rem;
+                    bottom: env(safe-area-inset-bottom);
+                    margin: 0 auto;
+                    border-radius: 18px;
+                    background: rgba(9, 11, 20, 0.82) !important;
+                }
+                [data-testid="stChatInput"] textarea {
+                    max-width: 100%;
+                    min-height: 44px;
+                    background: transparent !important;
+                }
+                [data-testid="stSidebar"] {
+                    width: min(82vw, 20rem);
+                }
+            }
+            @media (max-width: 380px) {
+                .chat-bubble {
+                    max-width: 96%;
+                    font-size: 0.9rem;
+                }
+                .chat-header {
+                    padding: 0.85rem;
                 }
             }
         </style>
