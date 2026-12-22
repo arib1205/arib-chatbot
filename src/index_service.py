@@ -7,6 +7,7 @@ from src.config import (
     DATA_DIR,
     EMBEDDING_MODEL,
     LLM_MODEL,
+    LLM_REASONING_EFFORT,
     LLM_TEMPERATURE,
     MANIFEST_PATH,
 )
@@ -28,7 +29,11 @@ def configure_models() -> None:
     Returns:
         None. Configuration is applied to global LlamaIndex `Settings`.
     """
-    Settings.llm = OpenAI(model=LLM_MODEL, temperature=LLM_TEMPERATURE)
+    Settings.llm = OpenAI(
+        model=LLM_MODEL,
+        temperature=LLM_TEMPERATURE,
+        reasoning_effort=LLM_REASONING_EFFORT,
+    )
     Settings.embed_model = OpenAIEmbedding(model=EMBEDDING_MODEL)
 
 

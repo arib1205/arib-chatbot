@@ -48,6 +48,12 @@ Personal Bio AI converts Markdown profile documents into searchable vector embed
 
    Edit `.env` and replace `your-openai-api-key` with a real key.
 
+   To show index status for local development, also add:
+
+   ```bash
+   APP_ENV=development
+   ```
+
 4. Put your biography in Markdown files inside `data/`. The included `data/profile.md` is a template.
 
 5. Start the app:
@@ -135,7 +141,7 @@ flowchart TD
     N --> O[User submits a question]
     O --> P[Convert question into an embedding]
     P --> Q[Search for similar profile content in Chroma]
-    Q --> R[Send question and retrieved context to gpt-4o-mini]
+    Q --> R[Send question and retrieved context to gpt-6-luna]
     R --> S[Return streamed response to Streamlit chat]
 ```
 

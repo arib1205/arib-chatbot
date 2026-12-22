@@ -23,7 +23,7 @@ The project uses the following technologies:
 - **Python** for application logic and configuration
 - **pytest** for unit and integration testing
 
-The primary chat model is `gpt-4o-mini`. The application creates embeddings
+The primary chat model is `gpt-6-luna`. The application creates embeddings
 with `text-embedding-3-small`.
 
 ## Source data

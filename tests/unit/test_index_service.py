@@ -1,6 +1,21 @@
 from unittest.mock import MagicMock, patch
 
 from src import index_service
+from src.config import LLM_MODEL
+
+
+@patch("src.index_service.OpenAIEmbedding")
+@patch("src.index_service.OpenAI")
+def test_configure_models_uses_current_chat_model(openai, openai_embedding):
+    index_service.configure_models()
+
+    assert LLM_MODEL == "gpt-6-luna"
+    openai.assert_called_once_with(
+        model=LLM_MODEL,
+        temperature=0.2,
+        reasoning_effort="none",
+    )
+    openai_embedding.assert_called_once()
 
 
 @patch("src.index_service.VectorStoreIndex")

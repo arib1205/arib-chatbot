@@ -49,6 +49,6 @@ For education, see the separate education file.
 | Promptfoo | AI-assisted SDLC platform at Citrix | Used for guardrail and model evaluations. |
 | RAG | Personal bio AI chatbot | Built a Markdown-to-vector search application using LlamaIndex, OpenAI embeddings, Chroma, Streamlit, and pytest. |
 | LlamaIndex | Personal bio AI chatbot | Used to load documents, build an index, perform retrieval, and create a chat engine. |
-| OpenAI APIs | Personal bio AI chatbot | Used `text-embedding-3-small` for embeddings and `gpt-4o-mini` for chat responses. |
+| OpenAI APIs | Personal bio AI chatbot | Used `text-embedding-3-small` for embeddings and `gpt-6-luna` for chat responses. |
 | Chroma | Personal bio AI chatbot | Used for persistent local vector storage and collection rebuilding. |
 | Streamlit | Personal bio AI chatbot | Built the deployed chat interface, session history, sidebar controls, and streamed responses. |
