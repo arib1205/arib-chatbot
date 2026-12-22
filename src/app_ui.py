@@ -662,6 +662,50 @@ def render_thinking_indicator(row_placeholder) -> None:
     )
 
 
+def render_keyboard_dismissal_helper() -> None:
+    """Dismiss the mobile on-screen keyboard when a chat prompt is submitted."""
+    st.html(
+        """
+        <script>
+        (() => {
+          const dismissKeyboard = () => {
+            const active = document.activeElement;
+            if (active && active.matches("textarea")) {
+              active.blur();
+            }
+            window.requestAnimationFrame(() => {
+              const current = document.activeElement;
+              if (current && current.matches("textarea")) {
+                current.blur();
+              }
+            });
+          };
+
+          document.addEventListener("pointerdown", (event) => {
+            const sendButton = event.target.closest(
+              '[data-testid="stChatInput"] button'
+            );
+            if (sendButton) {
+              dismissKeyboard();
+            }
+          }, true);
+
+          document.addEventListener("keydown", (event) => {
+            if (
+              event.key === "Enter" &&
+              !event.shiftKey &&
+              event.target.matches('[data-testid="stChatInput"] textarea')
+            ) {
+              dismissKeyboard();
+            }
+          }, true);
+        })();
+        </script>
+        """,
+        unsafe_allow_javascript=True,
+    )
+
+
 def handle_prompt() -> None:
     """Accept a chat prompt, generate an answer, and update the session history.
 
@@ -671,6 +715,7 @@ def handle_prompt() -> None:
     Returns:
         None.
     """
+    render_keyboard_dismissal_helper()
     prompt = st.chat_input("Ask me about your profile")
     if not prompt:
         return

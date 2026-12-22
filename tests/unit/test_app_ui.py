@@ -1,6 +1,10 @@
 from unittest.mock import MagicMock, patch
 
-from src.app_ui import render_landing_page, render_thinking_indicator
+from src.app_ui import (
+    render_keyboard_dismissal_helper,
+    render_landing_page,
+    render_thinking_indicator,
+)
 
 
 def test_render_thinking_indicator_shows_three_animated_dots():
@@ -17,6 +21,11 @@ def test_render_thinking_indicator_shows_three_animated_dots():
 
 def test_landing_page_mobile_layout_has_no_vertical_scroll():
     with patch("src.app_ui.st") as streamlit:
+        streamlit.columns.return_value = [
+            MagicMock(),
+            MagicMock(),
+            MagicMock(),
+        ]
         render_landing_page()
 
     markup = "\n".join(
@@ -30,3 +39,15 @@ def test_landing_page_mobile_layout_has_no_vertical_scroll():
     assert 'data-testid="stAppScrollToBottomContainer"' in markup
     assert 'data-testid="stBottomBlockContainer"' in markup
     assert ".st-emotion-cache-1tfdfrn" in markup
+
+
+def test_keyboard_dismissal_helper_blurs_chat_textarea_on_submit():
+    with patch("src.app_ui.st") as streamlit:
+        render_keyboard_dismissal_helper()
+
+    streamlit.html.assert_called_once()
+    markup = streamlit.html.call_args.args[0]
+    assert streamlit.html.call_args.kwargs["unsafe_allow_javascript"] is True
+    assert 'active.blur()' in markup
+    assert 'event.key === "Enter"' in markup
+    assert '[data-testid="stChatInput"] button' in markup
