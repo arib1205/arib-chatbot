@@ -207,9 +207,47 @@ def render_landing_page() -> None:
                 to { transform: translate3d(18px, 14px, 0) scale(1.08); }
             }
             @media (max-width: 640px) {
-                .welcome-shell { min-height: 78vh; }
-                .welcome-title { font-size: 3.5rem; }
-                .orb { width: 8rem; height: 8rem; }
+                html,
+                body,
+                [data-testid="stAppViewContainer"] {
+                    height: 100dvh;
+                    overflow: hidden;
+                }
+                .block-container {
+                    height: 100dvh;
+                    max-height: 100dvh;
+                    padding: 0.75rem 1rem 0.5rem;
+                    overflow: hidden;
+                }
+                .welcome-shell {
+                    height: calc(100dvh - 112px);
+                    min-height: 0;
+                }
+                .welcome-kicker {
+                    margin-bottom: 0.65rem;
+                    font-size: 0.68rem;
+                }
+                .welcome-title {
+                    font-size: clamp(2.65rem, 14vw, 3.5rem);
+                    line-height: 0.95;
+                }
+                .welcome-subtitle {
+                    margin-top: 0.75rem;
+                    font-size: 0.95rem;
+                    line-height: 1.45;
+                }
+                .landing-actions {
+                    margin-top: 0.75rem;
+                }
+                [data-testid="stButton"] button {
+                    min-width: 170px;
+                    max-width: calc(100vw - 2rem);
+                    min-height: 52px;
+                }
+                .orb {
+                    width: 7rem;
+                    height: 7rem;
+                }
             }
         </style>
         """,
