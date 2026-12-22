@@ -48,8 +48,17 @@ def require_api_key() -> None:
         None. Streamlit stops execution when the key is absent.
     """
     if not os.getenv("OPENAI_API_KEY"):
+        try:
+            api_key = st.secrets["OPENAI_API_KEY"]
+            if api_key:
+                os.environ["OPENAI_API_KEY"] = api_key
+        except Exception:
+            pass
+
+    if not os.getenv("OPENAI_API_KEY"):
         st.error(
-            "OPENAI_API_KEY is not set. Add it to a `.env` file before starting the app."
+            "OPENAI_API_KEY is not set. For local development, add it to `.env`. "
+            "For Streamlit Community Cloud, add it under App secrets."
         )
         st.stop()
 

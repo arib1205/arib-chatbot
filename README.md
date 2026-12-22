@@ -56,6 +56,20 @@ Personal Bio AI converts Markdown profile documents into searchable vector embed
    streamlit run app.py
    ```
 
+## Deploy to Streamlit Community Cloud
+
+1. Commit and push this repository to GitHub.
+2. Open Streamlit Community Cloud and choose **Create app**.
+3. Select this repository, the `main` branch, and `app.py` as the main file.
+4. In **Advanced settings > Secrets**, add:
+
+   ```toml
+   OPENAI_API_KEY="your-openai-api-key"
+   ```
+
+5. Deploy the app. The app will create its Chroma index in Streamlit's ephemeral
+   filesystem on first startup; the included Markdown files are the source of truth.
+
 ### macOS setup troubleshooting
 
 If this command:
