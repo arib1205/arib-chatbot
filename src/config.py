@@ -12,7 +12,7 @@ MARKDOWN_EXTENSION = ".md"
 LLM_MODEL = "gpt-4o-mini"
 LLM_TEMPERATURE = 0.2
 EMBEDDING_MODEL = "text-embedding-3-small"
-PROFILE_NAME = "Arib Alimuddin Patel"
+PROFILE_NAME = "Arib"
 
 CHAT_MODE = "condense_plus_context"
 SIMILARITY_TOP_K = 4
