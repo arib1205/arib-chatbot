@@ -306,9 +306,24 @@ def render_chat_styles() -> None:
             [data-testid="stToolbar"] {
                 visibility: hidden;
             }
+            [data-testid="stFooter"],
+            [data-testid="stAppDeployButton"],
+            footer,
+            footer:before,
+            footer:after {
+                visibility: hidden !important;
+                display: none !important;
+            }
             [data-testid="stSidebar"],
             [data-testid="stChatInput"] {
                 visibility: visible;
+            }
+            [data-testid="stBottom"],
+            [data-testid="stChatFloatingInputContainer"],
+            [data-testid="stChatInputContainer"] {
+                background: #090b14 !important;
+                border: 0 !important;
+                box-shadow: none !important;
             }
             [data-testid="stButton"] {
                 visibility: hidden;
@@ -479,6 +494,21 @@ def render_chat_styles() -> None:
                 border: 0;
                 box-shadow: none;
             }
+            [data-testid="stChatInput"] input,
+            [data-testid="stChatInput"] div,
+            [data-testid="stChatInput"] [data-baseweb="base-input"] {
+                background: transparent !important;
+                border-color: transparent !important;
+                box-shadow: none !important;
+            }
+            [data-testid="stChatInput"] textarea:-webkit-autofill,
+            [data-testid="stChatInput"] textarea:-webkit-autofill:hover,
+            [data-testid="stChatInput"] textarea:-webkit-autofill:focus {
+                -webkit-text-fill-color: #f8fafc !important;
+                -webkit-box-shadow: 0 0 0 1000px #090b14 inset !important;
+                caret-color: #a5b4fc;
+                transition: background-color 9999s ease-out 0s;
+            }
             [data-testid="stChatInput"] button {
                 color: #c7d2fe;
             }
@@ -528,10 +558,16 @@ def render_chat_styles() -> None:
                     max-width: none;
                     left: 0.5rem;
                     right: 0.5rem;
-                    bottom: env(safe-area-inset-bottom);
+                    bottom: 0.5rem;
                     margin: 0 auto;
                     border-radius: 18px;
                     background: rgba(9, 11, 20, 0.82) !important;
+                }
+                [data-testid="stBottom"],
+                [data-testid="stChatFloatingInputContainer"],
+                [data-testid="stChatInputContainer"] {
+                    padding-bottom: env(safe-area-inset-bottom);
+                    background: #090b14 !important;
                 }
                 [data-testid="stChatInput"] textarea {
                     max-width: 100%;

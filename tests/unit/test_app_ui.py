@@ -37,3 +37,15 @@ def test_render_chat_styles_uses_dark_chat_input():
     assert "background: transparent !important" in markup
     assert "color: #f8fafc !important" in markup
     assert "-webkit-text-fill-color: #f8fafc" in markup
+
+
+def test_render_chat_styles_hides_streamlit_footer_and_darkens_bottom():
+    with patch("src.app_ui.st.markdown") as markdown:
+        render_chat_styles()
+
+    markup = markdown.call_args.args[0]
+    assert "[data-testid=\"stFooter\"]" in markup
+    assert "[data-testid=\"stAppDeployButton\"]" in markup
+    assert "[data-testid=\"stBottom\"]" in markup
+    assert "background: #090b14 !important" in markup
+    assert "-webkit-autofill" in markup
