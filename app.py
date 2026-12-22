@@ -20,6 +20,11 @@ st.markdown(
         [data-testid="stAppViewContainer"] {
             background: #090b14;
         }
+        [data-testid="stBottomBlockContainer"],
+        [data-testid="stBottomBlockContainer"] > div,
+        .st-emotion-cache-1tfdfrn {
+            background: #090b14 !important;
+        }
         [data-testid="stAppViewContainer"] {
             opacity: 0;
         }

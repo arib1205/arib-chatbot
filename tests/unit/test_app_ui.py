@@ -28,3 +28,5 @@ def test_landing_page_mobile_layout_has_no_vertical_scroll():
     assert "overflow: hidden" in markup
     assert 'data-testid="stMainBlockContainer"' in markup
     assert 'data-testid="stAppScrollToBottomContainer"' in markup
+    assert 'data-testid="stBottomBlockContainer"' in markup
+    assert ".st-emotion-cache-1tfdfrn" in markup
