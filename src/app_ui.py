@@ -37,12 +37,9 @@ def configure_page() -> None:
     )
     st.markdown(
         """
-        <meta name="theme-color" content="#090b14">
-        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
         <style>
             html, body {
-                background: #090b14 !important;
+                background: #090b14;
             }
             [data-testid="stAppViewContainer"] {
                 background: #090b14;

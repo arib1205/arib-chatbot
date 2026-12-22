@@ -15,17 +15,11 @@ from src.app_ui import run_app
 
 st.markdown(
     """
-    <meta name="theme-color" content="#090b14">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <style>
         html, body,
-        .stApp,
         [data-testid="stAppViewContainer"] {
-            background: #090b14 !important;
+            background: #090b14;
         }
-        [data-testid="stHeader"],
-        [data-testid="stBottom"],
         [data-testid="stBottomBlockContainer"],
         [data-testid="stBottomBlockContainer"] > div,
         .st-emotion-cache-1tfdfrn {
