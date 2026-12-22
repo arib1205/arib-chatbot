@@ -23,4 +23,4 @@ MAX_INPUT_LENGTH = 6000
 
 APP_TITLE = f"Hi there! I'm {PROFILE_NAME}"
 APP_CAPTION = "Ask questions about my experience, skills, projects, and career goals."
-APP_ICON = ":briefcase:"
+APP_ICON = ":speech_balloon:"

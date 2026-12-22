@@ -35,6 +35,25 @@ def configure_page() -> None:
         page_icon=APP_ICON,
         layout="wide",
     )
+    st.markdown(
+        """
+        <style>
+            html, body {
+                background: #090b14;
+            }
+            [data-testid="stAppViewContainer"] {
+                background: #090b14;
+                opacity: 0;
+            }
+            [data-testid="stButton"],
+            [data-testid="stChatInput"],
+            [data-testid="stSidebar"] {
+                visibility: hidden;
+            }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
 
 
 def render_landing_page() -> None:
@@ -47,12 +66,18 @@ def render_landing_page() -> None:
                     radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.15), transparent 28rem),
                     radial-gradient(circle at 80% 75%, rgba(168, 85, 247, 0.14), transparent 30rem),
                     #090b14;
+                opacity: 1;
+                animation: landing-reveal 180ms ease-out both;
             }
             [data-testid="stHeader"] {
                 background: transparent;
             }
             [data-testid="stToolbar"] {
                 visibility: hidden;
+            }
+            [data-testid="stButton"] {
+                visibility: visible;
+                display: block;
             }
             .block-container {
                 max-width: 1100px;
@@ -121,6 +146,33 @@ def render_landing_page() -> None:
                 margin-top: 2.25rem;
                 animation: rise 0.9s 0.36s ease-out both;
             }
+            .landing-start {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                min-width: 210px;
+                min-height: 58px;
+                width: 210px;
+                box-sizing: border-box;
+                border: 1px solid rgba(255, 255, 255, 0.22);
+                border-radius: 999px;
+                background: linear-gradient(135deg, #6366f1, #9333ea);
+                color: #ffffff;
+                font-size: 1.02rem;
+                font-weight: 800;
+                line-height: 58px;
+                text-decoration: none;
+                cursor: pointer;
+                user-select: none;
+                box-shadow: 0 16px 45px rgba(99, 102, 241, 0.38);
+                transition: transform 180ms ease, box-shadow 180ms ease;
+            }
+            .landing-start:hover {
+                transform: translateY(-3px) scale(1.02);
+                border-color: rgba(255, 255, 255, 0.42);
+                box-shadow: 0 20px 55px rgba(147, 51, 234, 0.48);
+                color: #ffffff;
+            }
             [data-testid="stButton"] button {
                 min-width: 210px;
                 min-height: 58px;
@@ -145,6 +197,10 @@ def render_landing_page() -> None:
             @keyframes rise {
                 from { opacity: 0; transform: translateY(22px); }
                 to { opacity: 1; transform: translateY(0); }
+            }
+            @keyframes landing-reveal {
+                from { opacity: 0; }
+                to { opacity: 1; }
             }
             @keyframes drift {
                 from { transform: translate3d(-12px, -8px, 0) scale(0.92); }
@@ -197,12 +253,28 @@ def render_chat_styles() -> None:
                     radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.12), transparent 28rem),
                     radial-gradient(circle at 88% 92%, rgba(168, 85, 247, 0.10), transparent 30rem),
                     #090b14;
+                opacity: 1;
+                animation: chat-reveal 180ms ease-out both;
             }
             [data-testid="stHeader"] {
                 background: transparent;
             }
             [data-testid="stToolbar"] {
                 visibility: hidden;
+            }
+            [data-testid="stSidebar"],
+            [data-testid="stChatInput"] {
+                visibility: visible;
+            }
+            [data-testid="stButton"] {
+                visibility: hidden;
+            }
+            [data-testid="stButton"] {
+                display: none !important;
+            }
+            [data-testid="stSidebar"] [data-testid="stButton"] {
+                visibility: visible;
+                display: block !important;
             }
             .block-container {
                 max-width: 980px;
@@ -316,6 +388,10 @@ def render_chat_styles() -> None:
                     opacity: 1;
                 }
             }
+            @keyframes chat-reveal {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
             [data-testid="stChatMessage"] p,
             [data-testid="stChatMessage"] li {
                 color: #e5e7eb;
@@ -408,6 +484,7 @@ def render_sidebar() -> None:
 
         if st.button("Back to welcome", use_container_width=True):
             st.session_state.chat_started = False
+            st.query_params.clear()
             st.rerun()
 
         if st.button("Rebuild index", use_container_width=True):
@@ -582,8 +659,8 @@ def run_app() -> None:
         render_landing_page()
         return
 
-    require_api_key()
     render_chat_styles()
+    require_api_key()
     render_chat_header()
 
     if "messages" not in st.session_state:

@@ -2,9 +2,34 @@ import os
 from pathlib import Path
 
 import nltk
+import streamlit as st
 from dotenv import load_dotenv
 
 from src.app_ui import run_app
+
+
+st.markdown(
+    """
+    <style>
+        html, body,
+        [data-testid="stAppViewContainer"] {
+            background: #090b14;
+        }
+        [data-testid="stAppViewContainer"] {
+            opacity: 0;
+        }
+        [data-testid="stButton"],
+        [data-testid="stChatInput"],
+        [data-testid="stSidebar"] {
+            visibility: hidden;
+        }
+        [data-testid="stButton"] {
+            display: none;
+        }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
 
 
 def download_nltk_data() -> None:
