@@ -319,6 +319,7 @@ def render_chat_styles() -> None:
                 visibility: visible;
             }
             [data-testid="stBottom"],
+            [data-testid="stBottomBlockContainer"],
             [data-testid="stChatFloatingInputContainer"],
             [data-testid="stChatInputContainer"] {
                 background: #090b14 !important;
@@ -564,6 +565,7 @@ def render_chat_styles() -> None:
                     background: rgba(9, 11, 20, 0.82) !important;
                 }
                 [data-testid="stBottom"],
+                [data-testid="stBottomBlockContainer"],
                 [data-testid="stChatFloatingInputContainer"],
                 [data-testid="stChatInputContainer"] {
                     padding-bottom: env(safe-area-inset-bottom);
@@ -749,6 +751,20 @@ def handle_prompt() -> None:
     prompt = st.chat_input("Ask me about your profile")
     if not prompt:
         return
+
+    st.markdown(
+        """
+        <script>
+            setTimeout(() => {
+                const active = document.activeElement;
+                if (active && active.blur) {
+                    active.blur();
+                }
+            }, 50);
+        </script>
+        """,
+        unsafe_allow_html=True,
+    )
 
     usage_response = check_usage(
         st.session_state,

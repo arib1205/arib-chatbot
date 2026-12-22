@@ -1,6 +1,6 @@
 from unittest.mock import MagicMock, patch
 
-from src.app_ui import render_chat_styles, render_thinking_indicator
+from src.app_ui import handle_prompt, render_chat_styles, render_thinking_indicator
 
 
 def test_render_thinking_indicator_shows_three_animated_dots():
@@ -47,5 +47,20 @@ def test_render_chat_styles_hides_streamlit_footer_and_darkens_bottom():
     assert "[data-testid=\"stFooter\"]" in markup
     assert "[data-testid=\"stAppDeployButton\"]" in markup
     assert "[data-testid=\"stBottom\"]" in markup
+    assert "[data-testid=\"stBottomBlockContainer\"]" in markup
     assert "background: #090b14 !important" in markup
     assert "-webkit-autofill" in markup
+
+
+def test_handle_prompt_blurs_active_input_after_submission():
+    session_state = MagicMock()
+    session_state.messages = []
+    with patch("src.app_ui.st.chat_input", return_value="hello"), \
+         patch("src.app_ui.st.markdown") as markdown, \
+         patch("src.app_ui.check_usage", return_value="Usage stopped"), \
+         patch("src.app_ui.st.session_state", session_state), \
+         patch("src.app_ui.render_chat_message"):
+        handle_prompt()
+
+    script_calls = [call.args[0] for call in markdown.call_args_list]
+    assert any("active.blur()" in script for script in script_calls)
