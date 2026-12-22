@@ -678,7 +678,7 @@ def render_keyboard_dismissal_helper() -> None:
               }
             };
 
-            blurActiveChatInput();
+            window.setTimeout(blurActiveChatInput, 0);
             window.requestAnimationFrame(blurActiveChatInput);
             window.setTimeout(blurActiveChatInput, 50);
             window.setTimeout(blurActiveChatInput, 200);
@@ -693,7 +693,7 @@ def render_keyboard_dismissal_helper() -> None:
             )
           );
 
-          for (const eventName of ["pointerdown", "pointerup", "touchstart", "touchend", "click", "keydown", "keyup"]) {
+          for (const eventName of ["click", "keydown"]) {
             document.addEventListener(eventName, (event) => {
               if (isChatSubmitEvent(event)) {
                 dismissKeyboard();
