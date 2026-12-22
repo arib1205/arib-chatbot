@@ -37,12 +37,43 @@ def configure_page() -> None:
     )
     st.markdown(
         """
+        <script>
+            const viewport = document.querySelector('meta[name="viewport"]')
+                || document.createElement("meta");
+            if (!viewport.parentElement) {
+                viewport.name = "viewport";
+                document.head.appendChild(viewport);
+            }
+            viewport.content =
+                "width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover";
+
+            let themeColor = document.querySelector('meta[name="theme-color"]');
+            if (!themeColor) {
+                themeColor = document.createElement("meta");
+                themeColor.name = "theme-color";
+                document.head.appendChild(themeColor);
+            }
+            themeColor.content = "#090b14";
+
+            let statusBar = document.querySelector(
+                'meta[name="apple-mobile-web-app-status-bar-style"]'
+            );
+            if (!statusBar) {
+                statusBar = document.createElement("meta");
+                statusBar.name = "apple-mobile-web-app-status-bar-style";
+                document.head.appendChild(statusBar);
+            }
+            statusBar.content = "black-translucent";
+        </script>
         <style>
             html, body {
                 background: #090b14;
                 width: 100%;
                 max-width: 100%;
+                min-height: 100%;
                 overflow-x: hidden;
+                overscroll-behavior: none;
+                -webkit-tap-highlight-color: transparent;
             }
             * {
                 box-sizing: border-box;
@@ -217,6 +248,18 @@ def render_landing_page() -> None:
                 to { transform: translate3d(18px, 14px, 0) scale(1.08); }
             }
             @media (max-width: 640px) {
+                [data-testid="stHeader"],
+                [data-testid="stToolbar"],
+                [data-testid="stAppDeployButton"],
+                [data-testid="stStatusWidget"],
+                [data-testid="stAppRunningIndicator"],
+                [data-testid="stDecoration"] {
+                    visibility: hidden !important;
+                    display: none !important;
+                    height: 0 !important;
+                    min-height: 0 !important;
+                    overflow: hidden !important;
+                }
                 .block-container {
                     width: 100%;
                     max-width: 100%;
@@ -295,19 +338,25 @@ def render_chat_styles() -> None:
                     #090b14;
                 opacity: 1;
                 animation: chat-reveal 180ms ease-out both;
+                min-height: 100svh;
                 min-height: 100dvh;
                 width: 100%;
                 max-width: 100%;
                 overflow-x: hidden;
+                overscroll-behavior: none;
             }
             [data-testid="stHeader"] {
                 background: transparent;
             }
             [data-testid="stToolbar"] {
                 visibility: hidden;
+                display: none !important;
             }
             [data-testid="stFooter"],
             [data-testid="stAppDeployButton"],
+            [data-testid="stStatusWidget"],
+            [data-testid="stAppRunningIndicator"],
+            [data-testid="stDecoration"],
             footer,
             footer:before,
             footer:after {
@@ -512,6 +561,12 @@ def render_chat_styles() -> None:
             }
             [data-testid="stChatInput"] button {
                 color: #c7d2fe;
+                position: relative;
+                z-index: 20;
+            }
+            [data-testid="stChatInput"] form {
+                position: relative;
+                z-index: 10;
             }
             [data-testid="stSidebar"] [data-testid="stButton"] button {
                 border: 1px solid rgba(165, 180, 252, 0.12);
@@ -529,7 +584,7 @@ def render_chat_styles() -> None:
                 .block-container {
                     width: 100%;
                     max-width: 100%;
-                    padding-top: 1rem;
+                    padding-top: calc(1rem + env(safe-area-inset-top));
                     padding-right: 0.75rem;
                     padding-bottom: calc(8rem + env(safe-area-inset-bottom));
                     padding-left: 0.75rem;
@@ -592,6 +647,50 @@ def render_chat_styles() -> None:
         </style>
         """,
         unsafe_allow_html=True,
+    )
+    st.html(
+        """
+        <script>
+            (() => {
+                const attachKeyboardDismiss = () => {
+                    const container = document.querySelector(
+                        '[data-testid="stChatInput"]'
+                    );
+                    if (!container) return;
+
+                    const textarea = container.querySelector("textarea");
+                    if (!textarea) return;
+
+                    const dismissKeyboard = () => {
+                        textarea.blur();
+                        if (document.activeElement instanceof HTMLElement) {
+                            document.activeElement.blur();
+                        }
+                    };
+
+                    const form = container.querySelector("form");
+                    if (form && !form.dataset.keyboardDismissBound) {
+                        form.dataset.keyboardDismissBound = "true";
+                        form.addEventListener("submit", dismissKeyboard, true);
+                    }
+
+                    container.querySelectorAll("button").forEach((button) => {
+                        if (!button.dataset.keyboardDismissBound) {
+                            button.dataset.keyboardDismissBound = "true";
+                            button.addEventListener("pointerdown", dismissKeyboard, true);
+                            button.addEventListener("click", dismissKeyboard, true);
+                        }
+                    });
+                };
+
+                attachKeyboardDismiss();
+                new MutationObserver(attachKeyboardDismiss).observe(
+                    document.body,
+                    { childList: true, subtree: true }
+                );
+            })();
+        </script>
+        """
     )
 
 
@@ -752,18 +851,22 @@ def handle_prompt() -> None:
     if not prompt:
         return
 
-    st.markdown(
+    st.html(
         """
         <script>
             setTimeout(() => {
-                const active = document.activeElement;
-                if (active && active.blur) {
-                    active.blur();
+                const container = document.querySelector(
+                    '[data-testid="stChatInput"]'
+                );
+                const textarea = container
+                    ? container.querySelector("textarea")
+                    : document.activeElement;
+                if (textarea && textarea.blur) {
+                    textarea.blur();
                 }
-            }, 50);
+            }, 0);
         </script>
-        """,
-        unsafe_allow_html=True,
+        """
     )
 
     usage_response = check_usage(
