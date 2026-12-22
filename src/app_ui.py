@@ -669,33 +669,40 @@ def render_keyboard_dismissal_helper() -> None:
         <script>
         (() => {
           const dismissKeyboard = () => {
-            const active = document.activeElement;
-            if (active && active.matches("textarea")) {
-              active.blur();
-            }
-            window.requestAnimationFrame(() => {
-              const current = document.activeElement;
-              if (current && current.matches("textarea")) {
-                current.blur();
+            const blurActiveChatInput = () => {
+              const chatInput = document.querySelector(
+                '[data-testid="stChatInput"] textarea'
+              );
+              if (chatInput) {
+                chatInput.blur();
               }
-            });
+            };
+
+            blurActiveChatInput();
+            window.requestAnimationFrame(blurActiveChatInput);
+            window.setTimeout(blurActiveChatInput, 50);
+            window.setTimeout(blurActiveChatInput, 200);
           };
 
-          document.addEventListener("pointerdown", (event) => {
-            const sendButton = event.target.closest(
-              '[data-testid="stChatInput"] button'
-            );
-            if (sendButton) {
-              dismissKeyboard();
-            }
-          }, true);
-
-          document.addEventListener("keydown", (event) => {
-            if (
+          const isChatSubmitEvent = (event) => (
+            event.target.closest?.('[data-testid="stChatInput"] button') ||
+            (
               event.key === "Enter" &&
               !event.shiftKey &&
-              event.target.matches('[data-testid="stChatInput"] textarea')
-            ) {
+              event.target.closest?.('[data-testid="stChatInput"]')
+            )
+          );
+
+          for (const eventName of ["pointerdown", "pointerup", "touchstart", "touchend", "click", "keydown", "keyup"]) {
+            document.addEventListener(eventName, (event) => {
+              if (isChatSubmitEvent(event)) {
+                dismissKeyboard();
+              }
+            }, true);
+          }
+
+          document.addEventListener("submit", (event) => {
+            if (event.target.closest?.('[data-testid="stChatInput"]')) {
               dismissKeyboard();
             }
           }, true);
