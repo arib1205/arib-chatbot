@@ -1,10 +1,12 @@
+import os
 from pathlib import Path
 
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT_DIR / "data"
-CHROMA_DIR = ROOT_DIR / "storage" / "chroma"
-MANIFEST_PATH = ROOT_DIR / "storage" / "manifest.json"
+STORAGE_DIR = Path(os.getenv("STORAGE_DIR", str(ROOT_DIR / "storage")))
+CHROMA_DIR = STORAGE_DIR / "chroma"
+MANIFEST_PATH = STORAGE_DIR / "manifest.json"
 
 COLLECTION_NAME = "personal_bio"
 MARKDOWN_EXTENSION = ".md"

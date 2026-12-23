@@ -538,7 +538,7 @@ def require_api_key() -> None:
     if not os.getenv("OPENAI_API_KEY"):
         st.error(
             "OPENAI_API_KEY is not set. For local development, add it to `.env`. "
-            "For Streamlit Community Cloud, add it under App secrets."
+            "For Render or Streamlit Community Cloud, configure it in the service secrets."
         )
         st.stop()
 

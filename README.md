@@ -76,6 +76,37 @@ Personal Bio AI converts Markdown profile documents into searchable vector embed
 5. Deploy the app. The app will create its Chroma index in Streamlit's ephemeral
    filesystem on first startup; the included Markdown files are the source of truth.
 
+## Deploy to Render
+
+The repository includes `render.yaml`, so a Render Blueprint is the quickest setup:
+
+1. Commit and push the repository to GitHub.
+2. In Render, select **New > Blueprint**.
+3. Connect the repository and choose the `main` branch.
+4. Review the proposed `arib-chatbot` web service and the `arib-storage` disk.
+5. Add `OPENAI_API_KEY` in Render's environment variables and set it to a valid OpenAI API key.
+6. Apply the Blueprint and wait for the build and deploy to finish.
+
+The Blueprint uses:
+
+- Python and `requirements.txt`
+- `streamlit run app.py --server.address=0.0.0.0 --server.port=$PORT --server.headless=true`
+- a persistent 1 GB disk mounted at `/var/data`
+- `/_stcore/health` as the health check
+
+Render will set `PORT` automatically. Do not set a fixed port. The `STORAGE_DIR`
+environment variable keeps the Chroma index and content manifest on the persistent
+disk. If you later remove the disk or redeploy on Render's free plan, the index is
+ephemeral and will rebuild on startup.
+
+For a manual Render web service instead of a Blueprint, use:
+
+- **Runtime:** Python
+- **Build command:** `pip install -r requirements.txt`
+- **Start command:** `streamlit run app.py --server.address=0.0.0.0 --server.port=$PORT --server.headless=true`
+- **Environment variable:** `OPENAI_API_KEY`
+- **Health check path:** `/_stcore/health`
+
 ### macOS setup troubleshooting
 
 If this command:
