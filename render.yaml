@@ -2,17 +2,11 @@ services:
   - type: web
     name: arib-chatbot
     runtime: python
-    plan: starter
+    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: streamlit run app.py --server.address=0.0.0.0 --server.port=$PORT --server.headless=true --browser.gatherUsageStats=false
     healthCheckPath: /_stcore/health
-    disk:
-      name: arib-storage
-      mountPath: /var/data
-      sizeGB: 1
     envVars:
-      - key: STORAGE_DIR
-        value: /var/data
       - key: PYTHONUNBUFFERED
         value: "1"
       - key: OPENAI_API_KEY
