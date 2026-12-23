@@ -16,6 +16,10 @@ from src.app_ui import run_app
 st.markdown(
     """
     <style>
+        html {
+            -webkit-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
         html, body,
         [data-testid="stAppViewContainer"] {
             background: #090b14;

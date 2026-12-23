@@ -511,6 +511,16 @@ def render_chat_styles() -> None:
                 .chat-bubble {
                     max-width: 88%;
                 }
+                [data-testid="stChatInput"] textarea {
+                    min-height: 44px;
+                    font-size: 16px !important;
+                    -webkit-text-size-adjust: 100%;
+                    text-size-adjust: 100%;
+                    transform: none;
+                }
+                [data-testid="stChatInput"] textarea::placeholder {
+                    font-size: 16px;
+                }
             }
         </style>
         """,

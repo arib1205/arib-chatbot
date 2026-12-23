@@ -3,6 +3,7 @@ from unittest.mock import MagicMock, patch
 from src.app_ui import (
     render_keyboard_dismissal_helper,
     render_landing_page,
+    render_chat_styles,
     render_thinking_indicator,
 )
 
@@ -39,6 +40,20 @@ def test_landing_page_mobile_layout_has_no_vertical_scroll():
     assert 'data-testid="stAppScrollToBottomContainer"' in markup
     assert 'data-testid="stBottomBlockContainer"' in markup
     assert ".st-emotion-cache-1tfdfrn" in markup
+
+
+def test_chat_mobile_input_uses_16px_font():
+    with patch("src.app_ui.st") as streamlit:
+        render_chat_styles()
+
+    markup = "\n".join(
+        call.args[0]
+        for call in streamlit.markdown.call_args_list
+        if call.args
+    )
+    assert '[data-testid="stChatInput"] textarea' in markup
+    assert "font-size: 16px !important" in markup
+    assert "-webkit-text-size-adjust: 100%" in markup
 
 
 def test_keyboard_dismissal_helper_blurs_chat_textarea_on_submit():
