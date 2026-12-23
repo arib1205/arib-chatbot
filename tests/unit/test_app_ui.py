@@ -4,6 +4,7 @@ from src.app_ui import (
     render_keyboard_dismissal_helper,
     render_landing_page,
     render_chat_styles,
+    render_sidebar,
     render_thinking_indicator,
 )
 
@@ -54,6 +55,22 @@ def test_chat_mobile_input_uses_16px_font():
     assert '[data-testid="stChatInput"] textarea' in markup
     assert "font-size: 16px !important" in markup
     assert "-webkit-text-size-adjust: 100%" in markup
+
+
+def test_sidebar_is_hidden_outside_development():
+    with patch("src.app_ui.os.getenv", return_value=""):
+        with patch("src.app_ui.st") as streamlit:
+            render_sidebar()
+            render_chat_styles()
+
+    streamlit.sidebar.__enter__.assert_not_called()
+    markup = "\n".join(
+        call.args[0]
+        for call in streamlit.markdown.call_args_list
+        if call.args
+    )
+    assert '[data-testid="stSidebar"]' in markup
+    assert "display: none !important" in markup
 
 
 def test_keyboard_dismissal_helper_blurs_chat_textarea_on_submit():

@@ -311,6 +311,17 @@ def render_landing_page() -> None:
 
 def render_chat_styles() -> None:
     """Apply the shared visual theme to the chat interface."""
+    sidebar_css = ""
+    if not is_development_mode():
+        sidebar_css = """
+            [data-testid="stSidebar"],
+            [data-testid="stSidebarCollapsedControl"] {
+                display: none !important;
+                visibility: hidden !important;
+                width: 0 !important;
+            }
+        """
+
     st.markdown(
         """
         <style>
@@ -526,6 +537,11 @@ def render_chat_styles() -> None:
         """,
         unsafe_allow_html=True,
     )
+    if sidebar_css:
+        st.markdown(
+            f"<style>{sidebar_css}</style>",
+            unsafe_allow_html=True,
+        )
 
 
 def require_api_key() -> None:
@@ -562,6 +578,9 @@ def render_sidebar() -> None:
     Returns:
         None.
     """
+    if not is_development_mode():
+        return
+
     with st.sidebar:
         st.header("Profile")
         st.write(f"Chat with {PROFILE_NAME}'s information in `data/`.")
