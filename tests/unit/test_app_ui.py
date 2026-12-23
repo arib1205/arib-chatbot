@@ -55,6 +55,8 @@ def test_chat_mobile_input_uses_16px_font():
     assert '[data-testid="stChatInput"] textarea' in markup
     assert "font-size: 16px !important" in markup
     assert "-webkit-text-size-adjust: 100%" in markup
+    assert '[data-testid="stChatInput"] textarea:focus-visible' in markup
+    assert "border-color: rgba(165, 180, 252, 0.42) !important" in markup
 
 
 def test_sidebar_is_hidden_outside_development():

@@ -488,6 +488,14 @@ def render_chat_styles() -> None:
                 background: rgba(15, 18, 34, 0.96);
                 box-shadow: 0 16px 50px rgba(0, 0, 0, 0.34);
             }
+            [data-testid="stChatInput"]:focus-within,
+            [data-testid="stChatInput"] textarea:focus,
+            [data-testid="stChatInput"] textarea:focus-visible {
+                border-color: rgba(165, 180, 252, 0.42) !important;
+                outline: none !important;
+                box-shadow: 0 0 0 4px rgba(165, 180, 252, 0.12),
+                            0 16px 50px rgba(0, 0, 0, 0.34) !important;
+            }
             [data-testid="stChatInput"] textarea {
                 color: #f8fafc;
                 caret-color: #a5b4fc;
