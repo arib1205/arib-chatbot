@@ -45,6 +45,11 @@ def configure_page() -> None:
                 background: #090b14;
                 opacity: 0;
             }
+            [data-testid="stBottomBlockContainer"],
+            [data-testid="stBottomBlockContainer"] > div,
+            .st-emotion-cache-1tfdfrn {
+                background: #090b14 !important;
+            }
             [data-testid="stButton"],
             [data-testid="stChatInput"],
             [data-testid="stSidebar"] {
@@ -68,6 +73,11 @@ def render_landing_page() -> None:
                     #090b14;
                 opacity: 1;
                 animation: landing-reveal 180ms ease-out both;
+            }
+            [data-testid="stBottomBlockContainer"],
+            [data-testid="stBottomBlockContainer"] > div,
+            .st-emotion-cache-1tfdfrn {
+                background: #090b14 !important;
             }
             [data-testid="stHeader"] {
                 background: transparent;
@@ -311,6 +321,14 @@ def render_chat_styles() -> None:
                     #090b14;
                 opacity: 1;
                 animation: chat-reveal 180ms ease-out both;
+            }
+            [data-testid="stBottomBlockContainer"],
+            [data-testid="stBottomBlockContainer"] > div,
+            .st-emotion-cache-1tfdfrn {
+                background:
+                    radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.14), transparent 22rem),
+                    radial-gradient(circle at 20% 20%, rgba(99, 102, 241, 0.15), transparent 24rem),
+                    #090b14 !important;
             }
             [data-testid="stHeader"] {
                 background: transparent;
