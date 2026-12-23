@@ -10,8 +10,15 @@ def test_profile_name_is_in_system_prompt():
 
 def test_listed_skill_prompts_require_specific_profile_evidence():
     prompt = build_profile_system_prompt("Arib Alimuddin Patel")
-    assert "specific project or role experience" in prompt
-    assert "do not say that no specific details are available" in prompt
+    assert "specific project or role" in prompt
+    assert "If the profile gives no example" in prompt
+
+
+def test_unlisted_skill_prompts_emphasize_fast_learning_and_adaptability():
+    prompt = build_profile_system_prompt("Arib Alimuddin Patel")
+    assert "fast learner" in prompt
+    assert "adapts to new languages" in prompt
+    assert "and skills" in prompt
 
 
 def test_input_length_is_rejected():
