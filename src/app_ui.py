@@ -119,18 +119,6 @@ def render_landing_page() -> None:
                 position: relative;
                 overflow: hidden;
             }
-            .welcome-loading {
-                margin: 1.25rem auto 0;
-                padding: 0.85rem 1rem;
-                max-width: 20rem;
-                border: 1px solid rgba(165, 180, 252, 0.10);
-                border-radius: 16px;
-                background: rgba(15, 18, 34, 0.78);
-                color: #b8c2d6;
-                text-align: center;
-                opacity: 0;
-                animation: welcome-loading-delay 180ms ease-out 800ms forwards;
-            }
             .orb {
                 position: absolute;
                 width: 13rem;
@@ -236,10 +224,6 @@ def render_landing_page() -> None:
                 to { opacity: 1; transform: translateY(0); }
             }
             @keyframes landing-reveal {
-                from { opacity: 0; }
-                to { opacity: 1; }
-            }
-            @keyframes welcome-loading-delay {
                 from { opacity: 0; }
                 to { opacity: 1; }
             }
@@ -381,9 +365,6 @@ def render_chat_styles() -> None:
             [data-testid="stSidebar"],
             [data-testid="stChatInput"] {
                 visibility: visible;
-            }
-            [data-testid="stStatusWidget"] {
-                display: none !important;
             }
             [data-testid="stButton"] {
                 visibility: hidden;
@@ -670,19 +651,20 @@ def initialize_chatbot() -> None:
     if "chat_engine" in st.session_state:
         return
 
-    try:
-        index, status = build_or_load_index(
-            force_rebuild=st.session_state.pop("force_rebuild", False)
-        )
-        st.session_state.chat_engine = index.as_chat_engine(
-            chat_mode=CHAT_MODE,
-            similarity_top_k=SIMILARITY_TOP_K,
-            system_prompt=build_profile_system_prompt(PROFILE_NAME),
-        )
-        st.session_state.index_status = status
-    except Exception as exc:
-        st.error(f"Could not initialize the chatbot: {exc}")
-        st.stop()
+    with st.spinner("Loading the persistent profile index..."):
+        try:
+            index, status = build_or_load_index(
+                force_rebuild=st.session_state.pop("force_rebuild", False)
+            )
+            st.session_state.chat_engine = index.as_chat_engine(
+                chat_mode=CHAT_MODE,
+                similarity_top_k=SIMILARITY_TOP_K,
+                system_prompt=build_profile_system_prompt(PROFILE_NAME),
+            )
+            st.session_state.index_status = status
+        except Exception as exc:
+            st.error(f"Could not initialize the chatbot: {exc}")
+            st.stop()
 
 
 def render_chat_history() -> None:
@@ -839,30 +821,23 @@ def run_app() -> None:
         None.
     """
     configure_page()
-    require_api_key()
 
     if "chat_started" not in st.session_state:
         st.session_state.chat_started = False
 
     if not st.session_state.chat_started:
         render_landing_page()
-        loading_placeholder = st.empty()
-        loading_placeholder.markdown(
-            '<div class="welcome-loading" role="status">Preparing the conversation...</div>',
-            unsafe_allow_html=True,
-        )
-        initialize_chatbot()
-        loading_placeholder.empty()
         return
 
     render_chat_styles()
-    initialize_chatbot()
+    require_api_key()
+    render_chat_header()
 
     if "messages" not in st.session_state:
         st.session_state.messages = []
 
-    render_chat_header()
     render_sidebar()
+    initialize_chatbot()
     if is_development_mode():
         with st.sidebar:
             st.caption("Development")
