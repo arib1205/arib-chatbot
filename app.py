@@ -86,6 +86,6 @@ def download_nltk_data() -> None:
         lock_handle.close()
 
 
-load_dotenv()
+load_dotenv(dotenv_path=Path(__file__).resolve().parent / ".env")
 download_nltk_data()
 run_app()

@@ -1,12 +1,34 @@
 from unittest.mock import MagicMock, patch
 
 from src.app_ui import (
+    configure_page,
     render_keyboard_dismissal_helper,
     render_landing_page,
     render_chat_styles,
     render_sidebar,
     render_thinking_indicator,
 )
+
+
+def test_page_config_expands_sidebar():
+    with patch("src.app_ui.st") as streamlit:
+        configure_page()
+
+    assert streamlit.set_page_config.call_args.kwargs["initial_sidebar_state"] == "expanded"
+
+
+def test_page_config_hides_sidebar_outside_development():
+    with patch("src.app_ui.is_development_mode", return_value=False):
+        with patch("src.app_ui.st") as streamlit:
+            configure_page()
+
+    markup = "\n".join(
+        call.args[0]
+        for call in streamlit.markdown.call_args_list
+        if call.args
+    )
+    assert '[data-testid="stSidebar"]' in markup
+    assert "visibility: hidden" in markup
 
 
 def test_render_thinking_indicator_shows_three_animated_dots():
@@ -55,6 +77,24 @@ def test_chat_mobile_input_uses_16px_font():
     assert '[data-testid="stChatInput"] textarea' in markup
     assert "font-size: 16px !important" in markup
     assert "-webkit-text-size-adjust: 100%" in markup
+
+
+def test_chat_loading_indicator_has_delayed_reveal():
+    with patch("src.app_ui.st") as streamlit:
+        streamlit.columns.return_value = [
+            MagicMock(),
+            MagicMock(),
+            MagicMock(),
+        ]
+        render_landing_page()
+
+    markup = "\n".join(
+        call.args[0]
+        for call in streamlit.markdown.call_args_list
+        if call.args
+    )
+    assert ".welcome-loading" in markup
+    assert "800ms forwards" in markup
 
 
 def test_sidebar_is_hidden_outside_development():
