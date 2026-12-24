@@ -130,9 +130,10 @@ pretending that uncertain areas are already resolved.
 
 ## Describe a time you mentored or helped another engineer
 
-I have supported team members through code reviews, debugging, architectural
-discussions, and implementation guidance. I try to help people understand the
-system rather than only provide a final answer.
+I have mentored and supported junior engineers, fresh graduates, interns, and
+other team members through architectural discussions
+and implementation guidance. I try to help people understand the system rather
+than only provide a final answer.
 
 I ask about the expected behavior and constraints, explain the relevant service
 or infrastructure boundaries, and suggest a way to verify the proposed solution.

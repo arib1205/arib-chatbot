@@ -1,6 +1,6 @@
 # Arib Patel at Citrix: Endpoint Management (CEM) Cloud Team
 
-Arib Alimuddin Patel started his career at Citrix on the Citrix Endpoint Management (CEM) Cloud team as a Software Engineer 1 (Sep 2018 - Mar 2019, about 7 months). He then moved on to enterprise SaaS work and later joined the Secure Private Access team.
+Arib Alimuddin Patel started his career at Citrix on the Citrix Endpoint Management (CEM) Cloud team as a Software Engineer. He then moved on to enterprise SaaS work and later joined the Secure Private Access team.
 
 ## Responsibilities
 

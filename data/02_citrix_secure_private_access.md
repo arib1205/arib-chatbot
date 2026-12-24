@@ -1,6 +1,6 @@
 # Arib Patel at Citrix: Secure Private Access (SPA) Team
 
-Arib Alimuddin Patel worked on the Citrix Secure Private Access (SPA) team from 2021 to 2026, first as Senior Software Engineer 1 (Mar 2021 - Feb 2023) and then as Senior Software Engineer 2 (Mar 2023 - Dec 2026). SPA is a Zero Trust Network Access (ZTNA) platform.
+Arib Alimuddin Patel worked on the Citrix Secure Private Access (SPA) team as a Senior Software Engineer 1 and then as a Senior Software Engineer 2. SPA is a Zero Trust Network Access (ZTNA) platform.
 
 ## Product context
 

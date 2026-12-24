@@ -14,7 +14,7 @@ For education, see the separate education file.
 
 | Skill | Used at Citrix or in a project | How Arib used it |
 |---|---|---|
-| Java | Citrix Endpoint Management (CEM), Sep 2018-Mar 2019 | Developed backend services and features in a Java/Spring monolith; implemented Java-based integrations for Android Management API workflows supporting MDM and MAM capabilities. |
+| Java | Citrix Endpoint Management (CEM) | Developed backend services and features in a Java/Spring monolith; implemented Java-based integrations for Android Management API workflows supporting MDM and MAM capabilities. |
 | Spring | Citrix Endpoint Management (CEM) | Built backend services and REST capabilities for an enterprise Unified Endpoint Management platform. |
 | JavaScript | Citrix Endpoint Management and later Citrix Secure Private Access | Contributed to backend and frontend work in enterprise SaaS applications, including React-based full-stack features. |
 | React | Citrix Secure Private Access (SPA), Citrix Endpoint Management era, and later full-stack work | Built responsive React micro-frontends and full-stack features for enterprise SaaS administration and management experiences. |
