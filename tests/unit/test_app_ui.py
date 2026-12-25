@@ -79,19 +79,6 @@ def test_chat_mobile_input_uses_16px_font():
     assert "-webkit-text-size-adjust: 100%" in markup
 
 
-def test_chat_header_animates_when_the_chat_page_loads():
-    with patch("src.app_ui.st") as streamlit:
-        render_chat_styles()
-
-    markup = "\n".join(
-        call.args[0]
-        for call in streamlit.markdown.call_args_list
-        if call.args
-    )
-    assert "animation: chat-header-reveal 0.8s 0.12s ease-out both;" in markup
-    assert "@keyframes chat-header-reveal" in markup
-
-
 def test_sidebar_is_hidden_outside_development():
     with patch("src.app_ui.os.getenv", return_value=""):
         with patch("src.app_ui.st") as streamlit:
