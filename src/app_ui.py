@@ -346,7 +346,6 @@ def render_chat_styles() -> None:
                     radial-gradient(circle at 80% 75%, rgba(168, 85, 247, 0.14), transparent 30rem),
                     #090b14;
                 opacity: 1;
-                animation: chat-reveal 180ms ease-out both;
             }
             [data-testid="stBottomBlockContainer"],
             [data-testid="stBottomBlockContainer"] > div,
@@ -487,10 +486,6 @@ def render_chat_styles() -> None:
                     transform: translateY(-0.28rem);
                     opacity: 1;
                 }
-            }
-            @keyframes chat-reveal {
-                from { opacity: 0; }
-                to { opacity: 1; }
             }
             [data-testid="stChatMessage"] p,
             [data-testid="stChatMessage"] li {
