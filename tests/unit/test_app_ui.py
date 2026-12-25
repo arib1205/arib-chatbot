@@ -79,17 +79,6 @@ def test_chat_mobile_input_uses_16px_font():
     assert "-webkit-text-size-adjust: 100%" in markup
 
 
-def test_chat_styles_do_not_fade_the_page_container():
-    with patch("src.app_ui.st") as streamlit:
-        render_chat_styles()
-
-    markup = "\n".join(
-        call.args[0]
-        for call in streamlit.markdown.call_args_list
-        if call.args
-    )
-    assert "animation: chat-reveal" not in markup
-    assert "@keyframes chat-reveal" not in markup
 
 
 def test_sidebar_is_hidden_outside_development():

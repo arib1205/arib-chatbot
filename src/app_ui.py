@@ -346,6 +346,7 @@ def render_chat_styles() -> None:
                     radial-gradient(circle at 80% 75%, rgba(168, 85, 247, 0.14), transparent 30rem),
                     #090b14;
                 opacity: 1;
+                animation: chat-reveal 180ms ease-out both;
             }
             [data-testid="stBottomBlockContainer"],
             [data-testid="stBottomBlockContainer"] > div,
@@ -486,6 +487,10 @@ def render_chat_styles() -> None:
                     transform: translateY(-0.28rem);
                     opacity: 1;
                 }
+            }
+            @keyframes chat-reveal {
+                from { opacity: 0; }
+                to { opacity: 1; }
             }
             [data-testid="stChatMessage"] p,
             [data-testid="stChatMessage"] li {
@@ -646,19 +651,20 @@ def initialize_chatbot() -> None:
     if "chat_engine" in st.session_state:
         return
 
-    try:
-        index, status = build_or_load_index(
-            force_rebuild=st.session_state.pop("force_rebuild", False)
-        )
-        st.session_state.chat_engine = index.as_chat_engine(
-            chat_mode=CHAT_MODE,
-            similarity_top_k=SIMILARITY_TOP_K,
-            system_prompt=build_profile_system_prompt(PROFILE_NAME),
-        )
-        st.session_state.index_status = status
-    except Exception as exc:
-        st.error(f"Could not initialize the chatbot: {exc}")
-        st.stop()
+    with st.spinner("Loading the persistent profile index..."):
+        try:
+            index, status = build_or_load_index(
+                force_rebuild=st.session_state.pop("force_rebuild", False)
+            )
+            st.session_state.chat_engine = index.as_chat_engine(
+                chat_mode=CHAT_MODE,
+                similarity_top_k=SIMILARITY_TOP_K,
+                system_prompt=build_profile_system_prompt(PROFILE_NAME),
+            )
+            st.session_state.index_status = status
+        except Exception as exc:
+            st.error(f"Could not initialize the chatbot: {exc}")
+            st.stop()
 
 
 def render_chat_history() -> None:
