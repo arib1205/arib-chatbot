@@ -388,6 +388,7 @@ def render_chat_styles() -> None:
                 border-radius: 22px;
                 background: linear-gradient(135deg, rgba(99, 102, 241, 0.14), rgba(168, 85, 247, 0.07));
                 box-shadow: 0 18px 50px rgba(0, 0, 0, 0.16);
+                animation: chat-header-reveal 0.8s 0.12s ease-out both;
             }
             .chat-header-kicker {
                 color: #a5b4fc;
@@ -491,6 +492,16 @@ def render_chat_styles() -> None:
             @keyframes chat-reveal {
                 from { opacity: 0; }
                 to { opacity: 1; }
+            }
+            @keyframes chat-header-reveal {
+                from {
+                    opacity: 0;
+                    transform: translateY(-18px) scale(0.985);
+                }
+                to {
+                    opacity: 1;
+                    transform: translateY(0) scale(1);
+                }
             }
             [data-testid="stChatMessage"] p,
             [data-testid="stChatMessage"] li {
@@ -767,7 +778,7 @@ def handle_prompt() -> None:
         None.
     """
     render_keyboard_dismissal_helper()
-    prompt = st.chat_input("Ask me about your profile")
+    prompt = st.chat_input("Ask me about Arib's profile")
     if not prompt:
         return
 
