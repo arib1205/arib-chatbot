@@ -651,20 +651,19 @@ def initialize_chatbot() -> None:
     if "chat_engine" in st.session_state:
         return
 
-    with st.spinner("Loading the persistent profile index..."):
-        try:
-            index, status = build_or_load_index(
-                force_rebuild=st.session_state.pop("force_rebuild", False)
-            )
-            st.session_state.chat_engine = index.as_chat_engine(
-                chat_mode=CHAT_MODE,
-                similarity_top_k=SIMILARITY_TOP_K,
-                system_prompt=build_profile_system_prompt(PROFILE_NAME),
-            )
-            st.session_state.index_status = status
-        except Exception as exc:
-            st.error(f"Could not initialize the chatbot: {exc}")
-            st.stop()
+    try:
+        index, status = build_or_load_index(
+            force_rebuild=st.session_state.pop("force_rebuild", False)
+        )
+        st.session_state.chat_engine = index.as_chat_engine(
+            chat_mode=CHAT_MODE,
+            similarity_top_k=SIMILARITY_TOP_K,
+            system_prompt=build_profile_system_prompt(PROFILE_NAME),
+        )
+        st.session_state.index_status = status
+    except Exception as exc:
+        st.error(f"Could not initialize the chatbot: {exc}")
+        st.stop()
 
 
 def render_chat_history() -> None:
