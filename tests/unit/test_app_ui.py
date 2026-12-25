@@ -105,8 +105,11 @@ def test_keyboard_dismissal_helper_blurs_chat_textarea_on_submit():
     markup = streamlit.html.call_args.args[0]
     assert streamlit.html.call_args.kwargs["unsafe_allow_javascript"] is True
     assert 'chatInput.blur()' in markup
+    assert 'chatInput.focus({ preventScroll: true })' in markup
+    assert 'pointer: coarse' in markup
+    assert 'isMobileDevice()' in markup
     assert '["click", "keydown"]' in markup
-    assert 'window.setTimeout(blurActiveChatInput, 200)' in markup
+    assert 'window.setTimeout(updateChatInputFocus, 200)' in markup
     assert 'pointerdown' not in markup
     assert 'touchstart' not in markup
     assert '[data-testid="stChatInput"] button' in markup

@@ -263,7 +263,7 @@ def render_thinking_indicator(row_placeholder) -> None:
 
 
 def render_keyboard_dismissal_helper() -> None:
-    """Dismiss the mobile on-screen keyboard when a chat prompt is submitted."""
+    """Restore desktop chat input focus and dismiss the mobile keyboard on submit."""
     st.html(
         render_template("src/templates/keyboard_dismissal.js"),
         unsafe_allow_javascript=True,
