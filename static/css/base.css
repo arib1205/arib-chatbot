@@ -1,0 +1,19 @@
+html, body {
+    background: #090b14;
+}
+
+[data-testid="stAppViewContainer"] {
+    background: #090b14;
+    opacity: 0;
+}
+
+[data-testid="stBottomBlockContainer"],
+[data-testid="stBottomBlockContainer"] > div,
+.st-emotion-cache-1tfdfrn {
+    background: #090b14 !important;
+}
+
+[data-testid="stButton"],
+[data-testid="stChatInput"] {
+    visibility: hidden;
+}

@@ -14,34 +14,7 @@ from src.app_ui import run_app
 
 
 st.markdown(
-    """
-    <style>
-        html {
-            -webkit-text-size-adjust: 100%;
-            text-size-adjust: 100%;
-        }
-        html, body,
-        [data-testid="stAppViewContainer"] {
-            background: #090b14;
-        }
-        [data-testid="stBottomBlockContainer"],
-        [data-testid="stBottomBlockContainer"] > div,
-        .st-emotion-cache-1tfdfrn {
-            background: #090b14 !important;
-        }
-        [data-testid="stAppViewContainer"] {
-            opacity: 0;
-        }
-        [data-testid="stButton"],
-        [data-testid="stChatInput"],
-        [data-testid="stSidebar"] {
-            visibility: hidden;
-        }
-        [data-testid="stButton"] {
-            display: none;
-        }
-    </style>
-    """,
+    f"<style>{(Path(__file__).resolve().parent / 'static/css/app_bootstrap.css').read_text(encoding='utf-8')}</style>",
     unsafe_allow_html=True,
 )
 
